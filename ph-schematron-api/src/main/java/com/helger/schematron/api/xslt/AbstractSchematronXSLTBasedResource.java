@@ -85,10 +85,10 @@ public abstract class AbstractSchematronXSLTBasedResource <IMPLTYPE extends Abst
   @Nullable
   private static String _findBaseURL (@Nonnull final IReadableResource aRes)
   {
-    if (aRes instanceof FileSystemResource)
+    if (aRes instanceof FileSystemResource resource)
     {
       // Use parent file as resolution base
-      return FileHelper.getAsURLString (((FileSystemResource) aRes).getAsFile ().getParentFile ());
+      return FileHelper.getAsURLString (resource.getAsFile ().getParentFile ());
     }
 
     // Generic URL

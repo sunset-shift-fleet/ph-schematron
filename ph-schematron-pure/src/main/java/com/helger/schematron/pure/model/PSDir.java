@@ -194,8 +194,8 @@ public class PSDir implements IPSClonableElement <PSDir>, IPSOptionalElement, IP
     if (m_eValue != null)
       ret.setAttribute (CSchematronXML.ATTR_VALUE, m_eValue.getID ());
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
         ret.appendText ((String) aContent);
     if (m_aForeignAttrs != null)
@@ -210,8 +210,8 @@ public class PSDir implements IPSClonableElement <PSDir>, IPSOptionalElement, IP
     final PSDir ret = new PSDir ();
     ret.setValue (m_eValue);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.addForeignElement (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.addForeignElement (element.getClone ());
       else
         ret.addText ((String) aContent);
     if (hasForeignAttributes ())

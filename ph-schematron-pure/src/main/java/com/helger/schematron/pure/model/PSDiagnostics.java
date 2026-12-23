@@ -56,8 +56,8 @@ public class PSDiagnostics implements IPSElement, IPSOptionalElement, IPSHasFore
   public boolean isValid (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     return true;
   }
@@ -65,8 +65,8 @@ public class PSDiagnostics implements IPSElement, IPSOptionalElement, IPSHasFore
   public void validateCompletely (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
   }
 
   public boolean isMinimal ()
@@ -144,9 +144,8 @@ public class PSDiagnostics implements IPSElement, IPSOptionalElement, IPSHasFore
   {
     if (StringHelper.hasText (sID))
       for (final Object aContent : m_aContent)
-        if (aContent instanceof PSDiagnostic)
+        if (aContent instanceof PSDiagnostic aDiagnostic)
         {
-          final PSDiagnostic aDiagnostic = (PSDiagnostic) aContent;
           if (sID.equals (aDiagnostic.getID ()))
             return aDiagnostic;
         }
@@ -165,8 +164,8 @@ public class PSDiagnostics implements IPSElement, IPSOptionalElement, IPSHasFore
   {
     final IMicroElement ret = new MicroElement (CSchematron.NAMESPACE_SCHEMATRON, CSchematronXML.ELEMENT_DIAGNOSTICS);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
         ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     if (m_aForeignAttrs != null)

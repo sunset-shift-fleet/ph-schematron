@@ -92,8 +92,8 @@ public class PSAssertReport implements
   public boolean isValid (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     if (StringHelper.hasNoText (m_sTest))
     {
@@ -106,8 +106,8 @@ public class PSAssertReport implements
   public void validateCompletely (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
     if (StringHelper.hasNoText (m_sTest))
       aErrorHandler.error (this, (m_bIsAssert ? "<assert>" : "<report>") + " has no 'test'");
   }
@@ -117,8 +117,8 @@ public class PSAssertReport implements
     if (!m_bIsAssert)
       return false;
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isMinimal ())
+      if (aContent instanceof IPSElement element)
+        if (!element.isMinimal ())
           return false;
     return true;
   }
@@ -379,11 +379,11 @@ public class PSAssertReport implements
     if (m_aLinkable != null)
       m_aLinkable.fillMicroElement (ret);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
-        if (aContent instanceof String)
-          ret.appendText ((String) aContent);
+        if (aContent instanceof String string)
+          ret.appendText (string);
         else
           ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     if (m_aForeignAttrs != null)

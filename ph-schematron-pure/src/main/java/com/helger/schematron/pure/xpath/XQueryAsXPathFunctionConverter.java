@@ -147,16 +147,13 @@ public class XQueryAsXPathFunctionConverter
       for (final FunctionLibrary aFuncLib : aFuncLibList.getLibraryList ())
       {
         // Ignore all Vendor, System etc. internal libraries
-        if (aFuncLib instanceof FunctionLibraryList)
+        if (aFuncLib instanceof FunctionLibraryList aRealFuncLib)
         {
-          // This block works with Saxon HE 9.5.1-x :)
-          // This is the custom function library list
-          final FunctionLibraryList aRealFuncLib = (FunctionLibraryList) aFuncLib;
           for (final FunctionLibrary aNestedFuncLib : aRealFuncLib.getLibraryList ())
           {
             // Currently the user functions are in ExecutableFunctionLibrary
-            if (aNestedFuncLib instanceof ExecutableFunctionLibrary)
-              for (final UserFunction aUserFunc : new IterableIterator <> (((ExecutableFunctionLibrary) aNestedFuncLib).getAllFunctions ()))
+            if (aNestedFuncLib instanceof ExecutableFunctionLibrary library)
+              for (final UserFunction aUserFunc : new IterableIterator <> (library.getAllFunctions ()))
               {
                 // Saxon 9.7 changes "getNumberOfArguments" to "getArity"
                 aFunctionResolver.addUniqueFunction (aUserFunc.getFunctionName ().getNamespaceBinding ().getURI (),
@@ -167,10 +164,8 @@ public class XQueryAsXPathFunctionConverter
           }
         }
         else
-          if (aFuncLib instanceof XQueryFunctionLibrary)
+          if (aFuncLib instanceof XQueryFunctionLibrary aRealFuncLib)
           {
-            // This block works with Saxon HE 9.6.0-x :)
-            final XQueryFunctionLibrary aRealFuncLib = (XQueryFunctionLibrary) aFuncLib;
             for (final XQueryFunction aXQueryFunction : new IterableIterator <> (aRealFuncLib.getFunctionDefinitions ()))
             {
               // Ensure the function is compiled

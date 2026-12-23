@@ -73,17 +73,14 @@ public final class SchematronResourceHelper
     ValueEnforcer.notNull (aSource, "Source");
     ValueEnforcer.notNull (aDRS, "DOMReaderSettings");
 
-    if (aSource instanceof DOMSource)
+    if (aSource instanceof DOMSource source)
     {
       // Node is already in DOMSource
-      return ((DOMSource) aSource).getNode ();
+      return source.getNode ();
     }
 
-    if (aSource instanceof StreamSource)
+    if (aSource instanceof StreamSource aStreamSource)
     {
-      // In StreamSource it can either be a byte stream or a character stream or
-      // a system ID
-      final StreamSource aStreamSource = (StreamSource) aSource;
 
       final InputStream aIS = aStreamSource.getInputStream ();
       if (aIS != null)

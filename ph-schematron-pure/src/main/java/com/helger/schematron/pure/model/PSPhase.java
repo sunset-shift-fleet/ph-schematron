@@ -71,8 +71,8 @@ public class PSPhase implements IPSElement, IPSHasForeignElements, IPSHasInclude
   public boolean isValid (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     if (StringHelper.hasNoText (m_sID))
     {
@@ -85,8 +85,8 @@ public class PSPhase implements IPSElement, IPSHasForeignElements, IPSHasInclude
   public void validateCompletely (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
     if (StringHelper.hasNoText (m_sID))
       aErrorHandler.error (this, "<phase> has no 'id'");
   }
@@ -94,8 +94,8 @@ public class PSPhase implements IPSElement, IPSHasForeignElements, IPSHasInclude
   public boolean isMinimal ()
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isMinimal ())
+      if (aContent instanceof IPSElement element)
+        if (!element.isMinimal ())
           return false;
     return true;
   }
@@ -218,9 +218,8 @@ public class PSPhase implements IPSElement, IPSHasForeignElements, IPSHasInclude
   {
     final ICommonsOrderedMap <String, String> ret = new CommonsLinkedHashMap <> ();
     for (final Object aElement : m_aContent)
-      if (aElement instanceof PSLet)
+      if (aElement instanceof PSLet aLet)
       {
-        final PSLet aLet = (PSLet) aElement;
         ret.put (aLet.getName (), aLet.getValue ());
       }
     return ret;
@@ -258,8 +257,8 @@ public class PSPhase implements IPSElement, IPSHasForeignElements, IPSHasInclude
     if (m_aRich != null)
       m_aRich.fillMicroElement (ret);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
         ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     if (m_aForeignAttrs != null)

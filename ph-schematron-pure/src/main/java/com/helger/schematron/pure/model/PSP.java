@@ -62,8 +62,8 @@ public class PSP implements IPSElement, IPSOptionalElement, IPSHasForeignElement
   public boolean isValid (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     return true;
   }
@@ -71,8 +71,8 @@ public class PSP implements IPSElement, IPSOptionalElement, IPSHasForeignElement
   public void validateCompletely (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
   }
 
   public boolean isMinimal ()
@@ -236,11 +236,11 @@ public class PSP implements IPSElement, IPSOptionalElement, IPSHasForeignElement
     ret.setAttribute (CSchematronXML.ATTR_CLASS, m_sClass);
     ret.setAttribute (CSchematronXML.ATTR_ICON, m_sIcon);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
-        if (aContent instanceof String)
-          ret.appendText ((String) aContent);
+        if (aContent instanceof String string)
+          ret.appendText (string);
         else
           ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     if (m_aForeignAttrs != null)

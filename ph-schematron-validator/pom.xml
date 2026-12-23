@@ -130,6 +130,11 @@
       <groupId>org.relaxng</groupId>
       <artifactId>jing</artifactId>
     </dependency>
+  <dependency>
+   <groupId>jakarta.annotation</groupId>
+   <artifactId>jakarta.annotation-api</artifactId>
+   <scope>provided</scope>
+  </dependency>
     
     <!-- Trang -->
     <dependency>

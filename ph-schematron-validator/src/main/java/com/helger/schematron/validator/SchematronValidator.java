@@ -136,8 +136,8 @@ public final class SchematronValidator
       // Ensure a collecting error handler is set
       final ErrorHandler aOldEH = aValidator.getErrorHandler ();
       final CollectingSAXErrorHandler aCEH;
-      if (aOldEH instanceof CollectingSAXErrorHandler)
-        aCEH = (CollectingSAXErrorHandler) aOldEH;
+      if (aOldEH instanceof CollectingSAXErrorHandler handler)
+        aCEH = handler;
       else
       {
         aCEH = new CollectingSAXErrorHandler ();

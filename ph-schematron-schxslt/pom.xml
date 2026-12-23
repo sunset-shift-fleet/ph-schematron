@@ -72,6 +72,11 @@
       <groupId>name.dmaus.schxslt</groupId>
       <artifactId>schxslt</artifactId>
     </dependency>
+  <dependency>
+   <groupId>jakarta.annotation</groupId>
+   <artifactId>jakarta.annotation-api</artifactId>
+   <scope>provided</scope>
+  </dependency>
     
     <dependency>
       <groupId>com.helger.schematron</groupId>
@@ -84,9 +89,9 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.sun.xml.bind</groupId>
-      <artifactId>jaxb-impl</artifactId>
-      <scope>test</scope>
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
+      <scope>runtime</scope>
     </dependency>
   </dependencies>
   

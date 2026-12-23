@@ -166,8 +166,8 @@ public class PSSpan implements IPSClonableElement <PSSpan>, IPSOptionalElement, 
     final IMicroElement ret = new MicroElement (CSchematron.NAMESPACE_SCHEMATRON, CSchematronXML.ELEMENT_SPAN);
     ret.setAttribute (CSchematronXML.ATTR_CLASS, m_sClass);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
         ret.appendText ((String) aContent);
     if (m_aForeignAttrs != null)
@@ -182,8 +182,8 @@ public class PSSpan implements IPSClonableElement <PSSpan>, IPSOptionalElement, 
     final PSSpan ret = new PSSpan ();
     ret.setClazz (m_sClass);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.addForeignElement (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.addForeignElement (element.getClone ());
       else
         ret.addText ((String) aContent);
     if (hasForeignAttributes ())
