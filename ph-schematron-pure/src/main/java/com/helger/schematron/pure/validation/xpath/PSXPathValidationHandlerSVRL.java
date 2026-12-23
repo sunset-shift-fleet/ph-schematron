@@ -137,11 +137,11 @@ public class PSXPathValidationHandlerSVRL implements IPSValidationHandler
     final StringBuilder aSB = new StringBuilder ();
     for (final Object aContent : aTitle.getAllContentElements ())
     {
-      if (aContent instanceof String)
-        aSB.append ((String) aContent);
+      if (aContent instanceof String string)
+        aSB.append (string);
       else
-        if (aContent instanceof PSDir)
-          aSB.append (((PSDir) aContent).getAsText ());
+        if (aContent instanceof PSDir dir)
+          aSB.append (dir.getAsText ());
         else
           throw new SchematronValidationException ("Unsupported title content element: " + aContent);
     }
@@ -230,12 +230,11 @@ public class PSXPathValidationHandlerSVRL implements IPSValidationHandler
     for (final PSXPathBoundElement aBoundElement : aBoundContentElements)
     {
       final Object aContent = aBoundElement.getElement ();
-      if (aContent instanceof String)
-        aSB.append ((String) aContent);
+      if (aContent instanceof String string)
+        aSB.append (string);
       else
-        if (aContent instanceof PSName)
+        if (aContent instanceof PSName aName)
         {
-          final PSName aName = (PSName) aContent;
           if (aName.hasPath ())
           {
             // XPath present
@@ -261,9 +260,8 @@ public class PSXPathValidationHandlerSVRL implements IPSValidationHandler
           }
         }
         else
-          if (aContent instanceof PSValueOf)
+          if (aContent instanceof PSValueOf aValueOf)
           {
-            final PSValueOf aValueOf = (PSValueOf) aContent;
             try
             {
               aSB.append (XPathEvaluationHelper.evaluateAsString (aBoundElement.getBoundExpression (),
@@ -280,14 +278,14 @@ public class PSXPathValidationHandlerSVRL implements IPSValidationHandler
             }
           }
           else
-            if (aContent instanceof PSEmph)
-              aSB.append (((PSEmph) aContent).getAsText ());
+            if (aContent instanceof PSEmph emph)
+              aSB.append (emph.getAsText ());
             else
-              if (aContent instanceof PSDir)
-                aSB.append (((PSDir) aContent).getAsText ());
+              if (aContent instanceof PSDir dir)
+                aSB.append (dir.getAsText ());
               else
-                if (aContent instanceof PSSpan)
-                  aSB.append (((PSSpan) aContent).getAsText ());
+                if (aContent instanceof PSSpan span)
+                  aSB.append (span.getAsText ());
                 else
                   throw new SchematronValidationException ("Unsupported assert/report content element: " + aContent);
     }

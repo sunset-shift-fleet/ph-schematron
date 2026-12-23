@@ -202,8 +202,8 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
     }
 
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     return true;
   }
@@ -236,8 +236,8 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
     }
 
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
   }
 
   public boolean isMinimal ()
@@ -247,8 +247,8 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
     if (StringHelper.hasText (m_sIsA))
       return false;
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isMinimal ())
+      if (aContent instanceof IPSElement element)
+        if (!element.isMinimal ())
           return false;
     return true;
   }
@@ -395,9 +395,8 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
   {
     if (StringHelper.hasText (sID))
       for (final Object aContent : m_aContent)
-        if (aContent instanceof PSRule)
+        if (aContent instanceof PSRule aRule)
         {
-          final PSRule aRule = (PSRule) aContent;
           if (sID.equals (aRule.getID ()))
             return aRule;
         }
@@ -426,7 +425,7 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
   public void removeRule (@Nonnull final Predicate <? super PSRule> aRuleFilter)
   {
     ValueEnforcer.notNull (aRuleFilter, "RuleFilter");
-    m_aContent.removeIf (x -> x instanceof PSRule && aRuleFilter.test ((PSRule) x));
+    m_aContent.removeIf (x -> x instanceof PSRule psr && aRuleFilter.test (psr));
   }
 
   @Nonnull
@@ -484,9 +483,8 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
   {
     final ICommonsOrderedMap <String, String> ret = new CommonsLinkedHashMap <> ();
     for (final Object aContent : m_aContent)
-      if (aContent instanceof PSLet)
+      if (aContent instanceof PSLet aLet)
       {
-        final PSLet aLet = (PSLet) aContent;
         ret.put (aLet.getName (), aLet.getValue ());
       }
     return ret;
@@ -516,8 +514,8 @@ public class PSPattern implements IPSElement, IPSHasID, IPSHasForeignElements, I
     if (m_aRich != null)
       m_aRich.fillMicroElement (ret);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
         ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     if (m_aForeignAttrs != null)

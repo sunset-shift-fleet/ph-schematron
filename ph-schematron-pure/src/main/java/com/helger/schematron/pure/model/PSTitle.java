@@ -51,8 +51,8 @@ public class PSTitle implements IPSClonableElement <PSTitle>, IPSOptionalElement
   public boolean isValid (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     return true;
   }
@@ -60,8 +60,8 @@ public class PSTitle implements IPSClonableElement <PSTitle>, IPSOptionalElement
   public void validateCompletely (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
   }
 
   public boolean isMinimal ()
@@ -115,8 +115,8 @@ public class PSTitle implements IPSClonableElement <PSTitle>, IPSOptionalElement
   {
     final IMicroElement ret = new MicroElement (CSchematron.NAMESPACE_SCHEMATRON, CSchematronXML.ELEMENT_TITLE);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof String)
-        ret.appendText ((String) aContent);
+      if (aContent instanceof String string)
+        ret.appendText (string);
       else
         ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     return ret;
@@ -127,11 +127,11 @@ public class PSTitle implements IPSClonableElement <PSTitle>, IPSOptionalElement
   {
     final PSTitle ret = new PSTitle ();
     for (final Object aContent : m_aContent)
-      if (aContent instanceof String)
-        ret.addText ((String) aContent);
+      if (aContent instanceof String string)
+        ret.addText (string);
       else
-        if (aContent instanceof PSDir)
-          ret.addDir (((PSDir) aContent).getClone ());
+        if (aContent instanceof PSDir dir)
+          ret.addDir (dir.getClone ());
     return ret;
   }
 

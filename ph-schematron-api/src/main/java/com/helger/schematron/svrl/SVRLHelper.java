@@ -83,8 +83,8 @@ public final class SVRLHelper
     final ICommonsList <SVRLFailedAssert> ret = new CommonsArrayList <> ();
     if (aSchematronOutput != null)
       for (final Object aObj : aSchematronOutput.getActivePatternAndFiredRuleAndFailedAssert ())
-        if (aObj instanceof FailedAssert)
-          ret.add (new SVRLFailedAssert ((FailedAssert) aObj));
+        if (aObj instanceof FailedAssert assert1)
+          ret.add (new SVRLFailedAssert (assert1));
     return ret;
   }
 
@@ -106,9 +106,9 @@ public final class SVRLHelper
     final ICommonsList <SVRLFailedAssert> ret = new CommonsArrayList <> ();
     if (aSchematronOutput != null)
       for (final Object aObj : aSchematronOutput.getActivePatternAndFiredRuleAndFailedAssert ())
-        if (aObj instanceof FailedAssert)
+        if (aObj instanceof FailedAssert assert1)
         {
-          final SVRLFailedAssert aFA = new SVRLFailedAssert ((FailedAssert) aObj);
+          final SVRLFailedAssert aFA = new SVRLFailedAssert (assert1);
           if (aFA.getFlag ().isGE (aErrorLevel))
             ret.add (aFA);
         }
@@ -129,8 +129,8 @@ public final class SVRLHelper
     final ICommonsList <SVRLSuccessfulReport> ret = new CommonsArrayList <> ();
     if (aSchematronOutput != null)
       for (final Object aObj : aSchematronOutput.getActivePatternAndFiredRuleAndFailedAssert ())
-        if (aObj instanceof SuccessfulReport)
-          ret.add (new SVRLSuccessfulReport ((SuccessfulReport) aObj));
+        if (aObj instanceof SuccessfulReport report)
+          ret.add (new SVRLSuccessfulReport (report));
     return ret;
   }
 
@@ -152,9 +152,9 @@ public final class SVRLHelper
     final ICommonsList <SVRLSuccessfulReport> ret = new CommonsArrayList <> ();
     if (aSchematronOutput != null)
       for (final Object aObj : aSchematronOutput.getActivePatternAndFiredRuleAndFailedAssert ())
-        if (aObj instanceof SuccessfulReport)
+        if (aObj instanceof SuccessfulReport report)
         {
-          final SVRLSuccessfulReport aSR = new SVRLSuccessfulReport ((SuccessfulReport) aObj);
+          final SVRLSuccessfulReport aSR = new SVRLSuccessfulReport (report);
           if (aSR.getFlag ().isGE (aErrorLevel))
             ret.add (aSR);
         }
@@ -178,11 +178,11 @@ public final class SVRLHelper
     final ICommonsList <AbstractSVRLMessage> ret = new CommonsArrayList <> ();
     if (aSchematronOutput != null)
       for (final Object aObj : aSchematronOutput.getActivePatternAndFiredRuleAndFailedAssert ())
-        if (aObj instanceof FailedAssert)
-          ret.add (new SVRLFailedAssert ((FailedAssert) aObj));
+        if (aObj instanceof FailedAssert assert1)
+          ret.add (new SVRLFailedAssert (assert1));
         else
-          if (aObj instanceof SuccessfulReport)
-            ret.add (new SVRLSuccessfulReport ((SuccessfulReport) aObj));
+          if (aObj instanceof SuccessfulReport report)
+            ret.add (new SVRLSuccessfulReport (report));
     return ret;
   }
 

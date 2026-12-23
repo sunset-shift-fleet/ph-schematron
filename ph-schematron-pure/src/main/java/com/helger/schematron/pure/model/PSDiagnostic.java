@@ -71,8 +71,8 @@ public class PSDiagnostic implements
   public boolean isValid (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        if (!((IPSElement) aContent).isValid (aErrorHandler))
+      if (aContent instanceof IPSElement element)
+        if (!element.isValid (aErrorHandler))
           return false;
     if (StringHelper.hasNoText (m_sID))
     {
@@ -85,8 +85,8 @@ public class PSDiagnostic implements
   public void validateCompletely (@Nonnull final IPSErrorHandler aErrorHandler)
   {
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IPSElement)
-        ((IPSElement) aContent).validateCompletely (aErrorHandler);
+      if (aContent instanceof IPSElement element)
+        element.validateCompletely (aErrorHandler);
     if (StringHelper.hasNoText (m_sID))
       aErrorHandler.error (this, "<diagnostic> has no 'id'");
   }
@@ -248,11 +248,11 @@ public class PSDiagnostic implements
     if (m_aRich != null)
       m_aRich.fillMicroElement (ret);
     for (final Object aContent : m_aContent)
-      if (aContent instanceof IMicroElement)
-        ret.appendChild (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.appendChild (element.getClone ());
       else
-        if (aContent instanceof String)
-          ret.appendText ((String) aContent);
+        if (aContent instanceof String string)
+          ret.appendText (string);
         else
           ret.appendChild (((IPSElement) aContent).getAsMicroElement ());
     if (m_aForeignAttrs != null)
@@ -269,23 +269,23 @@ public class PSDiagnostic implements
     ret.setRich (getRichClone ());
     for (final Object aContent : m_aContent)
     {
-      if (aContent instanceof IMicroElement)
-        ret.addForeignElement (((IMicroElement) aContent).getClone ());
+      if (aContent instanceof IMicroElement element)
+        ret.addForeignElement (element.getClone ());
       else
-        if (aContent instanceof String)
-          ret.addText ((String) aContent);
+        if (aContent instanceof String string)
+          ret.addText (string);
         else
-          if (aContent instanceof PSValueOf)
-            ret.addValueOf (((PSValueOf) aContent).getClone ());
+          if (aContent instanceof PSValueOf of)
+            ret.addValueOf (of.getClone ());
           else
-            if (aContent instanceof PSEmph)
-              ret.addEmph (((PSEmph) aContent).getClone ());
+            if (aContent instanceof PSEmph emph)
+              ret.addEmph (emph.getClone ());
             else
-              if (aContent instanceof PSDir)
-                ret.addDir (((PSDir) aContent).getClone ());
+              if (aContent instanceof PSDir dir)
+                ret.addDir (dir.getClone ());
               else
-                if (aContent instanceof PSSpan)
-                  ret.addSpan (((PSSpan) aContent).getClone ());
+                if (aContent instanceof PSSpan span)
+                  ret.addSpan (span.getClone ());
                 else
                   throw new IllegalStateException ("Unexpected content element: " + aContent);
     }

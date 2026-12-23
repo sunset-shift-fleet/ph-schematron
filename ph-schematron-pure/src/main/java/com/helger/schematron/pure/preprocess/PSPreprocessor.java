@@ -220,11 +220,11 @@ public class PSPreprocessor
       throw new SchematronPreprocessException ("Cannot preprocess <phase> with an <include>");
     for (final IPSElement aElement : aPhase.getAllContentElements ())
     {
-      if (aElement instanceof PSActive)
-        ret.addActive (((PSActive) aElement).getClone ());
+      if (aElement instanceof PSActive active)
+        ret.addActive (active.getClone ());
       else
-        if (aElement instanceof PSLet)
-          ret.addLet (((PSLet) aElement).getClone ());
+        if (aElement instanceof PSLet let)
+          ret.addLet (let.getClone ());
       // ps are ignored
     }
     ret.addForeignElements (aPhase.getAllForeignElements ());
@@ -255,27 +255,27 @@ public class PSPreprocessor
     ret.setLinkable (aAssertReport.getLinkableClone ());
     for (final Object aContent : aAssertReport.getAllContentElements ())
     {
-      if (aContent instanceof String)
-        ret.addText ((String) aContent);
+      if (aContent instanceof String string)
+        ret.addText (string);
       else
-        if (aContent instanceof PSName)
-          ret.addName (((PSName) aContent).getClone ());
+        if (aContent instanceof PSName name)
+          ret.addName (name.getClone ());
         else
-          if (aContent instanceof PSValueOf)
+          if (aContent instanceof PSValueOf of)
           {
-            final PSValueOf aValueOf = ((PSValueOf) aContent).getClone ();
+            final PSValueOf aValueOf = of.getClone ();
             aValueOf.setSelect (m_aQueryBinding.getWithParamTextsReplaced (aValueOf.getSelect (), aParamValueMap));
             ret.addValueOf (aValueOf);
           }
           else
-            if (aContent instanceof PSEmph)
-              ret.addEmph (((PSEmph) aContent).getClone ());
+            if (aContent instanceof PSEmph emph)
+              ret.addEmph (emph.getClone ());
             else
-              if (aContent instanceof PSDir)
-                ret.addDir (((PSDir) aContent).getClone ());
+              if (aContent instanceof PSDir dir)
+                ret.addDir (dir.getClone ());
               else
-                if (aContent instanceof PSSpan)
-                  ret.addSpan (((PSSpan) aContent).getClone ());
+                if (aContent instanceof PSSpan span)
+                  ret.addSpan (span.getClone ());
     }
     ret.addForeignElements (aAssertReport.getAllForeignElements ());
     ret.addForeignAttributes (aAssertReport.getAllForeignAttributes ());
@@ -302,9 +302,8 @@ public class PSPreprocessor
   {
     for (final IPSElement aElement : aRuleContent)
     {
-      if (aElement instanceof PSAssertReport)
+      if (aElement instanceof PSAssertReport aAssertReport)
       {
-        final PSAssertReport aAssertReport = (PSAssertReport) aElement;
         aTargetRule.addAssertReport (_getPreprocessedAssert (aAssertReport, aIDPool, aParamValueMap));
       }
       else
@@ -395,12 +394,12 @@ public class PSPreprocessor
 
       for (final IPSElement aElement : aBasePattern.getAllContentElements ())
       {
-        if (aElement instanceof PSLet)
-          ret.addLet (((PSLet) aElement).getClone ());
+        if (aElement instanceof PSLet let)
+          ret.addLet (let.getClone ());
         else
-          if (aElement instanceof PSRule)
+          if (aElement instanceof PSRule rule)
           {
-            final PSRule aMinifiedRule = _getPreprocessedRule ((PSRule) aElement, aLookup, aIDPool, aParamValueMap);
+            final PSRule aMinifiedRule = _getPreprocessedRule (rule, aLookup, aIDPool, aParamValueMap);
             if (aMinifiedRule != null)
               ret.addRule (aMinifiedRule);
           }
@@ -412,12 +411,12 @@ public class PSPreprocessor
     {
       for (final IPSElement aElement : aPattern.getAllContentElements ())
       {
-        if (aElement instanceof PSLet)
-          ret.addLet (((PSLet) aElement).getClone ());
+        if (aElement instanceof PSLet let1)
+          ret.addLet (let1.getClone ());
         else
-          if (aElement instanceof PSRule)
+          if (aElement instanceof PSRule rule1)
           {
-            final PSRule aMinifiedRule = _getPreprocessedRule ((PSRule) aElement, aLookup, aIDPool, null);
+            final PSRule aMinifiedRule = _getPreprocessedRule (rule1, aLookup, aIDPool, null);
             if (aMinifiedRule != null)
               ret.addRule (aMinifiedRule);
           }

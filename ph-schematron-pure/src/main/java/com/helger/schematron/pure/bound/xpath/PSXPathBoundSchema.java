@@ -119,9 +119,8 @@ public class PSXPathBoundSchema extends AbstractPSBoundSchema
 
     for (final Object aContentElement : aMixedContent.getAllContentElements ())
     {
-      if (aContentElement instanceof PSName)
+      if (aContentElement instanceof PSName aName)
       {
-        final PSName aName = (PSName) aContentElement;
         if (aName.hasPath ())
         {
           // Replace all variables
@@ -144,9 +143,8 @@ public class PSXPathBoundSchema extends AbstractPSBoundSchema
         }
       }
       else
-        if (aContentElement instanceof PSValueOf)
+        if (aContentElement instanceof PSValueOf aValueOf)
         {
-          final PSValueOf aValueOf = (PSValueOf) aContentElement;
 
           // Replace variables
           final String sSelect = aVariables.getAppliedReplacement (aValueOf.getSelect ());
@@ -164,8 +162,8 @@ public class PSXPathBoundSchema extends AbstractPSBoundSchema
         else
         {
           // No XPath compilation necessary
-          if (aContentElement instanceof String)
-            ret.add (new PSXPathBoundElement ((String) aContentElement));
+          if (aContentElement instanceof String string)
+            ret.add (new PSXPathBoundElement (string));
           else
             ret.add (new PSXPathBoundElement ((IPSElement) aContentElement));
         }
